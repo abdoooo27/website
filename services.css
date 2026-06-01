@@ -1,0 +1,390 @@
+:root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dark: #8A6A1F;
+    --cream: #FAF6EE;
+    --ink: #1A1208;
+    --warm-gray: #6B6054;
+    --accent: #D4421A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--ink);
+    color: var(--cream);
+    overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 2rem;
+    text-align: center;
+    background: radial-gradient(ellipse at 30% 20%, #2a1c06 0%, var(--ink) 60%);
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201, 168, 76, .04) 60px, rgba(201, 168, 76, .04) 61px),
+        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201, 168, 76, .04) 60px, rgba(201, 168, 76, .04) 61px);
+}
+
+.hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: .75rem;
+    letter-spacing: .2em;
+    padding: .4rem 1.2rem;
+    margin-bottom: 1.5rem;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 500;
+    opacity: 0;
+    animation: fadeUp .6s .2s forwards;
+}
+
+.hero h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    opacity: 0;
+    animation: fadeUp .7s .4s forwards;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-sub {
+    margin-top: 1rem;
+    color: var(--warm-gray);
+    font-size: 1.05rem;
+    max-width: 480px;
+    opacity: 0;
+    animation: fadeUp .7s .6s forwards;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .4rem;
+    color: var(--gold-dark);
+    font-size: .7rem;
+    letter-spacing: .1em;
+    animation: pulse 2s infinite;
+}
+
+.scroll-hint .line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold-dark), transparent);
+}
+
+/* ── SECTIONS ── */
+section {
+    padding: 5rem 1.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.section-num {
+    font-family: 'Tajawal', sans-serif;
+    font-size: .7rem;
+    letter-spacing: .3em;
+    color: var(--gold);
+    margin-bottom: .5rem;
+    display: block;
+}
+
+.section-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 800;
+    margin-bottom: .6rem;
+    line-height: 1.2;
+}
+
+.section-title span {
+    color: var(--gold);
+}
+
+.section-desc {
+    color: var(--warm-gray);
+    line-height: 1.8;
+    font-size: .97rem;
+    margin-bottom: 2.5rem;
+    max-width: 560px;
+}
+
+/* divider */
+.divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 1.5rem;
+}
+
+/* ── POSTER SERVICE ── */
+.poster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.poster-card {
+    border: 1px solid rgba(201, 168, 76, .2);
+    padding: 1.6rem 1.2rem;
+    background: rgba(255, 255, 255, .02);
+    position: relative;
+    cursor: pointer;
+    transition: border-color .3s, background .3s, transform .3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .8rem;
+    text-align: center;
+}
+
+.poster-card:hover {
+    border-color: var(--gold);
+    background: rgba(201, 168, 76, .06);
+    transform: translateY(-3px);
+}
+
+.poster-card .icon {
+    font-size: 2.2rem;
+    line-height: 1;
+}
+
+.poster-card h3 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.poster-card p {
+    font-size: .8rem;
+    color: var(--warm-gray);
+    line-height: 1.6;
+}
+
+/* ── NFC SERVICE ── */
+.nfc-section {
+    border-top: 1px solid rgba(201, 168, 76, .12);
+}
+
+.nfc-shapes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.shape-card {
+    border: 1px solid rgba(201, 168, 76, .2);
+    padding: 1.8rem 1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .7rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all .3s;
+    position: relative;
+    background: rgba(255, 255, 255, .02);
+}
+
+.shape-card:hover {
+    border-color: var(--gold);
+    background: rgba(201, 168, 76, .06);
+    transform: translateY(-3px);
+}
+
+.shape-card .shape-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.shape-card h3 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.shape-card .shape-add {
+    font-size: .75rem;
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.shape-card p {
+    font-size: .75rem;
+    color: var(--warm-gray);
+    line-height: 1.5;
+}
+
+/* ── PRICING ── */
+.pricing-section {
+    border-top: 1px solid rgba(201, 168, 76, .12);
+}
+
+.pricing-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2.5rem;
+}
+
+.pricing-table th {
+    text-align: right;
+    padding: .9rem 1rem;
+    font-family: 'Tajawal', sans-serif;
+    font-size: .8rem;
+    letter-spacing: .1em;
+    color: var(--gold);
+    border-bottom: 1px solid rgba(201, 168, 76, .3);
+    font-weight: 700;
+}
+
+.pricing-table td {
+    padding: .9rem 1rem;
+    font-size: .88rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .05);
+    color: var(--cream);
+    vertical-align: top;
+}
+
+.pricing-table tr:hover td {
+    background: rgba(201, 168, 76, .04);
+}
+
+.price-tag {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 800;
+    color: var(--gold-light);
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.pricing-note {
+    background: rgba(201, 168, 76, .08);
+    border: 1px solid rgba(201, 168, 76, .2);
+    border-right: 3px solid var(--gold);
+    padding: 1rem 1.2rem;
+    font-size: .85rem;
+    line-height: 1.8;
+    color: var(--warm-gray);
+    margin-bottom: 1.5rem;
+}
+
+.pricing-note strong {
+    color: var(--gold-light);
+}
+
+/* CTA */
+.cta-block {
+    text-align: center;
+    padding: 3rem 1.5rem 5rem;
+    border-top: 1px solid rgba(201, 168, 76, .12);
+}
+
+.cta-block p {
+    font-size: 1.1rem;
+    color: var(--warm-gray);
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: .9rem 2.5rem;
+    border: 1px solid var(--gold);
+    color: var(--ink);
+    background: var(--gold);
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all .3s;
+    letter-spacing: .05em;
+}
+
+.btn:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+}
+
+/* Keyframes */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: .5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* tag badges */
+.tag {
+    display: inline-block;
+    font-size: .65rem;
+    padding: .15rem .55rem;
+    background: rgba(201, 168, 76, .15);
+    color: var(--gold);
+    border-radius: 2px;
+    margin-top: .3rem;
+    letter-spacing: .05em;
+    font-weight: 600;
+}
+
+@media(max-width:520px) {
+    .poster-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .nfc-shapes {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .pricing-table th,
+    .pricing-table td {
+        padding: .7rem .6rem;
+        font-size: .8rem;
+    }
+}
